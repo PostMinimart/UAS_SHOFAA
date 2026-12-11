@@ -4,7 +4,7 @@
 
 | Keterangan | Informasi |
 |---|---|
-| Nama | Dzikri Syahbani |
+| Nama | sope |
 | NIM | [Isi NIM] |
 | Mata Kuliah | [Isi Nama Mata Kuliah] |
 | Program Studi | Informatika |

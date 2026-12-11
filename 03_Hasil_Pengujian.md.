@@ -1,21 +1,28 @@
-# 03. DOKUMENTASI SKENARIO PENGUJIAN
+# 03. HASIL PENGUJIAN DAN PEMERIKSAAN SOURCE CODE
 
 ## 3.1 Pendahuluan
 
-Pengujian aplikasi POS Minimart disusun untuk mengidentifikasi kemungkinan kesalahan dan kekurangan pada setiap fitur aplikasi.
+Pada bagian ini dilakukan pemeriksaan terhadap aplikasi POS Minimart untuk mengetahui kesesuaian fungsi aplikasi serta mengidentifikasi kemungkinan kesalahan dan kekurangan pada source code.
 
-Pengujian dilakukan berdasarkan skenario yang telah ditentukan dengan menggunakan pendekatan Black Box Testing, Functional Testing, dan Negative Testing.
+Pemeriksaan dilakukan melalui analisis struktur program, peninjauan kode sumber, dan penyusunan skenario pengujian terhadap fitur-fitur utama aplikasi.
 
-Setiap skenario memiliki hasil yang diharapkan sebagai acuan untuk mengevaluasi kesesuaian fungsi aplikasi.
+Tujuan dari kegiatan ini adalah mengetahui bagian aplikasi yang perlu mendapatkan perhatian serta memberikan rekomendasi perbaikan untuk meningkatkan kualitas dan keamanan sistem.
 
-## 3.2 Metode Pengujian
+## 3.2 Metode Pemeriksaan
 
-Metode yang digunakan meliputi:
+Metode yang digunakan dalam kegiatan ini meliputi:
 
-1. **Black Box Testing:** Memeriksa fungsi aplikasi berdasarkan input dan output.
-2. **Functional Testing:** Memeriksa kesesuaian fungsi aplikasi dengan kebutuhan.
-3. **Negative Testing:** Memeriksa respons aplikasi terhadap input yang tidak valid.
-4. **Code Inspection:** Memeriksa source code untuk mengidentifikasi kesalahan logika dan kekurangan implementasi.
+### A. Black Box Testing
+
+Metode pengujian yang berfokus pada fungsi aplikasi dengan memperhatikan input dan output yang diharapkan tanpa memeriksa proses internal program.
+
+### B. White Box Testing
+
+Metode pemeriksaan yang dilakukan dengan melihat struktur source code, alur logika, percabangan, serta proses pengolahan data dalam program.
+
+### C. Code Inspection
+
+Pemeriksaan source code secara langsung untuk mengidentifikasi kesalahan penulisan kode, kekurangan implementasi, serta potensi masalah keamanan.
 
 ## 3.3 Skenario Pengujian Login dan Autentikasi
 
@@ -23,134 +30,168 @@ Metode yang digunakan meliputi:
 |---|---|---|
 | TC-001 | Login menggunakan username dan password benar | Pengguna berhasil masuk ke dashboard. |
 | TC-002 | Login menggunakan password salah | Sistem menolak proses login. |
-| TC-003 | Login dengan username kosong | Sistem menampilkan validasi. |
-| TC-004 | Login dengan password kosong | Sistem menampilkan validasi. |
-| TC-005 | Mengakses halaman internal tanpa login | Sistem menolak akses pengguna. |
+| TC-003 | Login dengan username kosong | Sistem menampilkan pesan validasi. |
+| TC-004 | Login dengan password kosong | Sistem menampilkan pesan validasi. |
+| TC-005 | Mengakses halaman internal tanpa login | Sistem mengarahkan pengguna ke halaman login. |
 
-## 3.4 Skenario Pengujian Dashboard
+## 3.4 Skenario Pengujian Manajemen Data
 
-| ID | Skenario Pengujian | Hasil yang Diharapkan |
-|---|---|---|
-| TC-006 | Membuka dashboard setelah login | Dashboard berhasil ditampilkan. |
-| TC-007 | Memeriksa informasi ringkasan dashboard | Informasi ditampilkan sesuai data database. |
-| TC-008 | Mengakses menu navigasi dashboard | Pengguna dapat mengakses menu sesuai hak akses. |
-
-## 3.5 Skenario Pengujian Manajemen Barang
+### A. Data Barang
 
 | ID | Skenario Pengujian | Hasil yang Diharapkan |
 |---|---|---|
-| TC-009 | Menambahkan barang dengan data lengkap | Barang berhasil disimpan. |
-| TC-010 | Menambahkan barang tanpa nama | Sistem menolak input kosong. |
-| TC-011 | Menambahkan barang dengan kode duplikat | Sistem menangani duplikasi kode barang. |
-| TC-012 | Mengubah informasi barang | Data barang berhasil diperbarui. |
-| TC-013 | Menghapus data barang | Sistem memproses penghapusan sesuai ketentuan. |
-| TC-014 | Memasukkan harga atau stok negatif | Sistem menolak nilai yang tidak valid. |
+| TC-006 | Menambahkan barang baru | Data barang berhasil disimpan. |
+| TC-007 | Menambahkan barang tanpa nama | Sistem menolak input yang tidak lengkap. |
+| TC-008 | Menggunakan kode barang yang sudah terdaftar | Sistem menangani kode barang duplikat. |
+| TC-009 | Mengubah informasi barang | Data barang berhasil diperbarui. |
+| TC-010 | Menghapus barang | Sistem memproses penghapusan sesuai ketentuan. |
 
-## 3.6 Skenario Pengujian Manajemen Kategori
-
-| ID | Skenario Pengujian | Hasil yang Diharapkan |
-|---|---|---|
-| TC-015 | Menambahkan kategori baru | Kategori berhasil disimpan. |
-| TC-016 | Menambahkan kategori tanpa nama | Sistem menolak input kosong. |
-| TC-017 | Mengubah nama kategori | Data kategori berhasil diperbarui. |
-| TC-018 | Menghapus kategori | Sistem menangani penghapusan sesuai keterkaitan data. |
-
-## 3.7 Skenario Pengujian Customer
+### B. Data Kategori
 
 | ID | Skenario Pengujian | Hasil yang Diharapkan |
 |---|---|---|
-| TC-019 | Menambahkan pelanggan baru | Data pelanggan berhasil disimpan. |
-| TC-020 | Menambahkan pelanggan tanpa nama | Sistem menolak input kosong. |
-| TC-021 | Memasukkan format email tidak valid | Sistem menolak format email yang salah. |
-| TC-022 | Mengubah informasi pelanggan | Data pelanggan berhasil diperbarui. |
-| TC-023 | Menghapus data pelanggan | Sistem memproses penghapusan sesuai ketentuan. |
+| TC-011 | Menambahkan kategori baru | Kategori berhasil disimpan. |
+| TC-012 | Menambahkan kategori tanpa nama | Sistem menolak input kosong. |
+| TC-013 | Mengubah kategori | Data kategori berhasil diperbarui. |
+| TC-014 | Menghapus kategori | Sistem memproses penghapusan sesuai ketentuan. |
 
-## 3.8 Skenario Pengujian Vendor
-
-| ID | Skenario Pengujian | Hasil yang Diharapkan |
-|---|---|---|
-| TC-024 | Menambahkan vendor baru | Data vendor berhasil disimpan. |
-| TC-025 | Menambahkan vendor tanpa nama | Sistem menolak input kosong. |
-| TC-026 | Memasukkan format email tidak valid | Sistem menolak format email yang salah. |
-| TC-027 | Mengubah informasi vendor | Data vendor berhasil diperbarui. |
-| TC-028 | Menghapus data vendor | Sistem memproses penghapusan sesuai ketentuan. |
-
-## 3.9 Skenario Pengujian Manajemen Stok
+### C. Data Customer dan Vendor
 
 | ID | Skenario Pengujian | Hasil yang Diharapkan |
 |---|---|---|
-| TC-029 | Melihat daftar stok barang | Sistem menampilkan informasi persediaan. |
-| TC-030 | Melakukan penambahan stok | Jumlah stok bertambah sesuai nilai penyesuaian. |
-| TC-031 | Melakukan pengurangan stok | Jumlah stok berkurang sesuai nilai penyesuaian. |
-| TC-032 | Mengurangi stok melebihi persediaan | Sistem menolak penyesuaian yang menyebabkan stok negatif. |
-| TC-033 | Memeriksa filter stok minimum | Sistem menampilkan barang dengan stok rendah. |
-| TC-034 | Memeriksa filter barang kedaluwarsa | Sistem menampilkan barang yang sudah kedaluwarsa. |
+| TC-015 | Menambahkan customer baru | Data customer berhasil disimpan. |
+| TC-016 | Mengubah informasi customer | Data customer berhasil diperbarui. |
+| TC-017 | Menambahkan vendor baru | Data vendor berhasil disimpan. |
+| TC-018 | Mengubah informasi vendor | Data vendor berhasil diperbarui. |
+| TC-019 | Menghapus data customer atau vendor | Sistem memproses penghapusan sesuai ketentuan. |
 
-## 3.10 Skenario Pengujian Transaksi Pembelian
+## 3.5 Skenario Pengujian Transaksi
 
-| ID | Skenario Pengujian | Hasil yang Diharapkan |
-|---|---|---|
-| TC-035 | Membuat transaksi pembelian dengan data lengkap | Transaksi pembelian berhasil dibuat. |
-| TC-036 | Membuat transaksi tanpa memilih vendor | Sistem menolak transaksi yang tidak lengkap. |
-| TC-037 | Menambahkan beberapa barang dalam satu transaksi | Sistem menghitung subtotal dan total pembelian dengan benar. |
-| TC-038 | Menyelesaikan transaksi pembelian | Status transaksi dan stok diperbarui sesuai ketentuan. |
-| TC-039 | Menyelesaikan transaksi yang sudah selesai | Sistem mencegah pemrosesan transaksi ganda. |
-
-## 3.11 Skenario Pengujian Transaksi Penjualan
+### A. Transaksi Pembelian
 
 | ID | Skenario Pengujian | Hasil yang Diharapkan |
 |---|---|---|
-| TC-040 | Mencari barang berdasarkan nama | Sistem menampilkan barang yang sesuai. |
-| TC-041 | Menambahkan barang ke keranjang | Barang berhasil dimasukkan ke keranjang. |
-| TC-042 | Mengubah jumlah barang dalam keranjang | Sistem memperbarui subtotal dan total transaksi. |
-| TC-043 | Menghapus barang dari keranjang | Barang berhasil dihapus dari keranjang. |
-| TC-044 | Melakukan transaksi dengan stok mencukupi | Transaksi berhasil diproses. |
-| TC-045 | Melakukan transaksi dengan stok tidak mencukupi | Sistem menolak transaksi atau jumlah yang melebihi stok. |
-| TC-046 | Memasukkan pembayaran kurang dari total belanja | Sistem menolak pembayaran yang tidak mencukupi. |
-| TC-047 | Memasukkan pembayaran lebih dari total belanja | Sistem menghitung uang kembalian dengan benar. |
-| TC-048 | Melakukan transaksi dengan diskon | Sistem menghitung diskon dan total pembayaran dengan benar. |
+| TC-020 | Membuat transaksi pembelian | Transaksi berhasil dicatat. |
+| TC-021 | Menambahkan beberapa barang dalam transaksi | Sistem menghitung total pembelian dengan benar. |
+| TC-022 | Menyelesaikan transaksi pembelian | Status transaksi dan stok diperbarui sesuai ketentuan. |
+| TC-023 | Memproses transaksi yang sudah selesai | Sistem mencegah pemrosesan ganda. |
 
-## 3.12 Skenario Pengujian Laporan Transaksi
+### B. Transaksi Penjualan
 
 | ID | Skenario Pengujian | Hasil yang Diharapkan |
 |---|---|---|
-| TC-049 | Membuka laporan penjualan | Sistem menampilkan laporan penjualan. |
-| TC-050 | Membuka laporan pembelian | Sistem menampilkan laporan pembelian. |
-| TC-051 | Memfilter laporan berdasarkan tanggal | Sistem menampilkan transaksi sesuai rentang tanggal. |
-| TC-052 | Membuka laporan ketika tidak ada transaksi | Sistem menampilkan informasi bahwa data tidak tersedia. |
+| TC-024 | Mencari barang untuk transaksi | Sistem menampilkan barang yang sesuai. |
+| TC-025 | Menambahkan barang ke keranjang | Barang berhasil dimasukkan ke keranjang. |
+| TC-026 | Mengubah jumlah barang | Sistem memperbarui subtotal dan total transaksi. |
+| TC-027 | Melakukan transaksi dengan stok cukup | Transaksi berhasil diproses. |
+| TC-028 | Melakukan transaksi dengan stok tidak cukup | Sistem menolak transaksi yang melebihi persediaan. |
+| TC-029 | Memasukkan pembayaran kurang dari total | Sistem menolak pembayaran yang tidak mencukupi. |
+| TC-030 | Memasukkan pembayaran lebih dari total | Sistem menghitung uang kembalian dengan benar. |
 
-## 3.13 Skenario Pengujian Manajemen Pengguna
-
-| ID | Skenario Pengujian | Hasil yang Diharapkan |
-|---|---|---|
-| TC-053 | Menambahkan pengguna baru | Akun pengguna berhasil dibuat. |
-| TC-054 | Menambahkan pengguna tanpa username | Sistem menolak input yang tidak lengkap. |
-| TC-055 | Mengubah informasi pengguna | Data pengguna berhasil diperbarui. |
-| TC-056 | Mengubah password pengguna | Password berhasil diperbarui. |
-| TC-057 | Menghapus pengguna | Sistem memproses penghapusan sesuai ketentuan. |
-| TC-058 | Mengakses fitur dengan role berbeda | Sistem membatasi akses sesuai hak akses pengguna. |
-
-## 3.14 Skenario Pengujian Pengaturan Aplikasi
+## 3.6 Skenario Pengujian Laporan dan Pengaturan
 
 | ID | Skenario Pengujian | Hasil yang Diharapkan |
 |---|---|---|
-| TC-059 | Mengubah nama toko | Informasi nama toko berhasil diperbarui. |
-| TC-060 | Mengubah alamat dan kontak toko | Data pengaturan berhasil disimpan. |
-| TC-061 | Mengubah persentase PPN | Nilai PPN berhasil diperbarui. |
-| TC-062 | Memasukkan nilai PPN tidak valid | Sistem menolak nilai yang tidak valid. |
+| TC-031 | Membuka laporan penjualan | Sistem menampilkan laporan penjualan. |
+| TC-032 | Membuka laporan pembelian | Sistem menampilkan laporan pembelian. |
+| TC-033 | Memfilter laporan berdasarkan tanggal | Sistem menampilkan data sesuai rentang tanggal. |
+| TC-034 | Mengubah informasi toko | Sistem menyimpan perubahan pengaturan. |
+| TC-035 | Mengubah persentase PPN | Sistem memperbarui nilai PPN sesuai input. |
+| TC-036 | Mengakses manajemen pengguna | Sistem menampilkan data pengguna sesuai hak akses. |
 
-## 3.15 Dokumentasi Pengujian
+## 3.7 Pemeriksaan Source Code
 
-Dokumentasi pengujian digunakan sebagai pendukung proses Code Review. Dokumentasi dapat berupa screenshot tampilan aplikasi, potongan source code, dan bukti pendukung lainnya.
+Selain penyusunan skenario pengujian, dilakukan pemeriksaan terhadap beberapa file utama aplikasi POS Minimart.
 
-Dokumentasi disimpan dalam direktori:
+Pemeriksaan difokuskan pada struktur program, autentikasi, koneksi database, dan pengelolaan session.
 
-`DOKUMENTASI/screenshot_pengujian/`
+### A. Pemeriksaan File Login
 
-## 3.16 Kesimpulan
+**File:** `login.php`
 
-Berdasarkan penyusunan skenario pengujian, terdapat 62 skenario yang mencakup berbagai fitur utama aplikasi POS Minimart.
+Hasil pemeriksaan:
 
-Skenario tersebut dirancang untuk memeriksa fungsi aplikasi, validasi input, pengelolaan data, transaksi, serta pengaturan hak akses.
+- Sistem sudah melakukan validasi username dan password.
+- Proses autentikasi menggunakan fungsi login dari model User.
+- Informasi pengguna disimpan ke dalam session setelah login berhasil.
+- Belum ditemukan pemanggilan `session_regenerate_id(true)` setelah autentikasi berhasil.
 
-Dokumen ini menjadi acuan dalam proses pemeriksaan source code dan identifikasi potensi kesalahan pada aplikasi POS Minimart.
+Komentar:
+
+Pengelolaan session perlu ditingkatkan dengan melakukan regenerasi session ID setelah pengguna berhasil login untuk mengurangi risiko session fixation.
+
+### B. Pemeriksaan File Database
+
+**File:** `config/database.php`
+
+Hasil pemeriksaan:
+
+- Aplikasi menggunakan PDO untuk koneksi database.
+- Mode error PDO menggunakan `PDO::ERRMODE_EXCEPTION`.
+- Konfigurasi database masih ditulis langsung di dalam source code.
+- Pesan exception ditampilkan menggunakan `echo` ketika koneksi database gagal.
+
+Komentar:
+
+Penggunaan PDO merupakan pendekatan yang baik untuk pengelolaan database. Namun, informasi konfigurasi dan pesan kesalahan sebaiknya tidak ditampilkan secara langsung kepada pengguna.
+
+### C. Pemeriksaan File Konfigurasi
+
+**File:** `config/config.php`
+
+Hasil pemeriksaan:
+
+- Aplikasi menggunakan session untuk menyimpan informasi pengguna.
+- Terdapat fungsi `isLoggedIn()` untuk memeriksa status login.
+- Terdapat fungsi `requireLogin()` untuk membatasi akses halaman.
+- Terdapat fungsi `requireRole()` untuk membatasi akses berdasarkan role.
+- Belum terlihat konfigurasi keamanan cookie session secara eksplisit.
+
+Komentar:
+
+Struktur autentikasi sudah memiliki fungsi dasar untuk pengelolaan hak akses. Namun, pengaturan keamanan session masih perlu ditingkatkan.
+
+### D. Pemeriksaan Model User
+
+**File:** `models/User.php`
+
+Hasil pemeriksaan:
+
+- Proses login menggunakan prepared statement.
+- Password diperiksa menggunakan `password_verify()`.
+- Password pengguna baru disimpan menggunakan `password_hash()`.
+- Proses penambahan, perubahan, dan penghapusan data menggunakan PDO.
+
+Komentar:
+
+Penggunaan prepared statement dan password hashing merupakan praktik yang baik. Namun, validasi data pengguna dan pembatasan nilai role tetap perlu diperhatikan.
+
+## 3.8 Ringkasan Temuan Pemeriksaan
+
+| No. | File | Temuan | Rekomendasi |
+|---|---|---|---|
+| 1 | login.php | Belum ditemukan regenerasi session setelah login berhasil. | Tambahkan session_regenerate_id(true). |
+| 2 | config/database.php | Pesan exception database ditampilkan langsung. | Gunakan error logging dan pesan umum. |
+| 3 | config/database.php | Konfigurasi database ditulis langsung dalam source code. | Pisahkan konfigurasi menggunakan environment variable. |
+| 4 | config/config.php | Pengaturan keamanan cookie session belum terlihat secara eksplisit. | Tambahkan konfigurasi cookie session. |
+| 5 | models/User.php | Validasi data pengguna perlu diperhatikan pada setiap proses pengelolaan akun. | Perkuat validasi input dan pembatasan role. |
+
+## 3.9 Kritik dan Komentar
+
+Berdasarkan pemeriksaan terhadap source code, aplikasi POS Minimart telah memiliki struktur pemrograman yang cukup terorganisasi.
+
+Pemisahan antara konfigurasi, model, dan halaman aplikasi mempermudah proses pemeliharaan serta pengembangan program.
+
+Selain itu, penggunaan PDO, prepared statement, dan password hashing menunjukkan bahwa aplikasi telah menerapkan beberapa praktik pemrograman yang baik.
+
+Meskipun demikian, terdapat beberapa aspek yang masih perlu ditingkatkan, khususnya pengelolaan session, perlindungan informasi konfigurasi database, serta penanganan kesalahan.
+
+Perbaikan terhadap aspek tersebut diperlukan agar aplikasi memiliki kualitas kode yang lebih baik dan dapat mengurangi potensi risiko keamanan.
+
+## 3.10 Kesimpulan
+
+Pemeriksaan terhadap aplikasi POS Minimart menunjukkan bahwa aplikasi memiliki sejumlah fitur utama untuk mendukung aktivitas operasional minimarket.
+
+Melalui penyusunan skenario pengujian dan pemeriksaan source code, ditemukan beberapa aspek yang perlu mendapatkan perhatian dan perbaikan.
+
+Temuan tersebut akan digunakan sebagai dasar dalam tahap perbaikan source code pada bagian selanjutnya.

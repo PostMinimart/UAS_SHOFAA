@@ -1,0 +1,156 @@
+# 03. DOKUMENTASI SKENARIO PENGUJIAN
+
+## 3.1 Pendahuluan
+
+Pengujian aplikasi POS Minimart disusun untuk mengidentifikasi kemungkinan kesalahan dan kekurangan pada setiap fitur aplikasi.
+
+Pengujian dilakukan berdasarkan skenario yang telah ditentukan dengan menggunakan pendekatan Black Box Testing, Functional Testing, dan Negative Testing.
+
+Setiap skenario memiliki hasil yang diharapkan sebagai acuan untuk mengevaluasi kesesuaian fungsi aplikasi.
+
+## 3.2 Metode Pengujian
+
+Metode yang digunakan meliputi:
+
+1. **Black Box Testing:** Memeriksa fungsi aplikasi berdasarkan input dan output.
+2. **Functional Testing:** Memeriksa kesesuaian fungsi aplikasi dengan kebutuhan.
+3. **Negative Testing:** Memeriksa respons aplikasi terhadap input yang tidak valid.
+4. **Code Inspection:** Memeriksa source code untuk mengidentifikasi kesalahan logika dan kekurangan implementasi.
+
+## 3.3 Skenario Pengujian Login dan Autentikasi
+
+| ID | Skenario Pengujian | Hasil yang Diharapkan |
+|---|---|---|
+| TC-001 | Login menggunakan username dan password benar | Pengguna berhasil masuk ke dashboard. |
+| TC-002 | Login menggunakan password salah | Sistem menolak proses login. |
+| TC-003 | Login dengan username kosong | Sistem menampilkan validasi. |
+| TC-004 | Login dengan password kosong | Sistem menampilkan validasi. |
+| TC-005 | Mengakses halaman internal tanpa login | Sistem menolak akses pengguna. |
+
+## 3.4 Skenario Pengujian Dashboard
+
+| ID | Skenario Pengujian | Hasil yang Diharapkan |
+|---|---|---|
+| TC-006 | Membuka dashboard setelah login | Dashboard berhasil ditampilkan. |
+| TC-007 | Memeriksa informasi ringkasan dashboard | Informasi ditampilkan sesuai data database. |
+| TC-008 | Mengakses menu navigasi dashboard | Pengguna dapat mengakses menu sesuai hak akses. |
+
+## 3.5 Skenario Pengujian Manajemen Barang
+
+| ID | Skenario Pengujian | Hasil yang Diharapkan |
+|---|---|---|
+| TC-009 | Menambahkan barang dengan data lengkap | Barang berhasil disimpan. |
+| TC-010 | Menambahkan barang tanpa nama | Sistem menolak input kosong. |
+| TC-011 | Menambahkan barang dengan kode duplikat | Sistem menangani duplikasi kode barang. |
+| TC-012 | Mengubah informasi barang | Data barang berhasil diperbarui. |
+| TC-013 | Menghapus data barang | Sistem memproses penghapusan sesuai ketentuan. |
+| TC-014 | Memasukkan harga atau stok negatif | Sistem menolak nilai yang tidak valid. |
+
+## 3.6 Skenario Pengujian Manajemen Kategori
+
+| ID | Skenario Pengujian | Hasil yang Diharapkan |
+|---|---|---|
+| TC-015 | Menambahkan kategori baru | Kategori berhasil disimpan. |
+| TC-016 | Menambahkan kategori tanpa nama | Sistem menolak input kosong. |
+| TC-017 | Mengubah nama kategori | Data kategori berhasil diperbarui. |
+| TC-018 | Menghapus kategori | Sistem menangani penghapusan sesuai keterkaitan data. |
+
+## 3.7 Skenario Pengujian Customer
+
+| ID | Skenario Pengujian | Hasil yang Diharapkan |
+|---|---|---|
+| TC-019 | Menambahkan pelanggan baru | Data pelanggan berhasil disimpan. |
+| TC-020 | Menambahkan pelanggan tanpa nama | Sistem menolak input kosong. |
+| TC-021 | Memasukkan format email tidak valid | Sistem menolak format email yang salah. |
+| TC-022 | Mengubah informasi pelanggan | Data pelanggan berhasil diperbarui. |
+| TC-023 | Menghapus data pelanggan | Sistem memproses penghapusan sesuai ketentuan. |
+
+## 3.8 Skenario Pengujian Vendor
+
+| ID | Skenario Pengujian | Hasil yang Diharapkan |
+|---|---|---|
+| TC-024 | Menambahkan vendor baru | Data vendor berhasil disimpan. |
+| TC-025 | Menambahkan vendor tanpa nama | Sistem menolak input kosong. |
+| TC-026 | Memasukkan format email tidak valid | Sistem menolak format email yang salah. |
+| TC-027 | Mengubah informasi vendor | Data vendor berhasil diperbarui. |
+| TC-028 | Menghapus data vendor | Sistem memproses penghapusan sesuai ketentuan. |
+
+## 3.9 Skenario Pengujian Manajemen Stok
+
+| ID | Skenario Pengujian | Hasil yang Diharapkan |
+|---|---|---|
+| TC-029 | Melihat daftar stok barang | Sistem menampilkan informasi persediaan. |
+| TC-030 | Melakukan penambahan stok | Jumlah stok bertambah sesuai nilai penyesuaian. |
+| TC-031 | Melakukan pengurangan stok | Jumlah stok berkurang sesuai nilai penyesuaian. |
+| TC-032 | Mengurangi stok melebihi persediaan | Sistem menolak penyesuaian yang menyebabkan stok negatif. |
+| TC-033 | Memeriksa filter stok minimum | Sistem menampilkan barang dengan stok rendah. |
+| TC-034 | Memeriksa filter barang kedaluwarsa | Sistem menampilkan barang yang sudah kedaluwarsa. |
+
+## 3.10 Skenario Pengujian Transaksi Pembelian
+
+| ID | Skenario Pengujian | Hasil yang Diharapkan |
+|---|---|---|
+| TC-035 | Membuat transaksi pembelian dengan data lengkap | Transaksi pembelian berhasil dibuat. |
+| TC-036 | Membuat transaksi tanpa memilih vendor | Sistem menolak transaksi yang tidak lengkap. |
+| TC-037 | Menambahkan beberapa barang dalam satu transaksi | Sistem menghitung subtotal dan total pembelian dengan benar. |
+| TC-038 | Menyelesaikan transaksi pembelian | Status transaksi dan stok diperbarui sesuai ketentuan. |
+| TC-039 | Menyelesaikan transaksi yang sudah selesai | Sistem mencegah pemrosesan transaksi ganda. |
+
+## 3.11 Skenario Pengujian Transaksi Penjualan
+
+| ID | Skenario Pengujian | Hasil yang Diharapkan |
+|---|---|---|
+| TC-040 | Mencari barang berdasarkan nama | Sistem menampilkan barang yang sesuai. |
+| TC-041 | Menambahkan barang ke keranjang | Barang berhasil dimasukkan ke keranjang. |
+| TC-042 | Mengubah jumlah barang dalam keranjang | Sistem memperbarui subtotal dan total transaksi. |
+| TC-043 | Menghapus barang dari keranjang | Barang berhasil dihapus dari keranjang. |
+| TC-044 | Melakukan transaksi dengan stok mencukupi | Transaksi berhasil diproses. |
+| TC-045 | Melakukan transaksi dengan stok tidak mencukupi | Sistem menolak transaksi atau jumlah yang melebihi stok. |
+| TC-046 | Memasukkan pembayaran kurang dari total belanja | Sistem menolak pembayaran yang tidak mencukupi. |
+| TC-047 | Memasukkan pembayaran lebih dari total belanja | Sistem menghitung uang kembalian dengan benar. |
+| TC-048 | Melakukan transaksi dengan diskon | Sistem menghitung diskon dan total pembayaran dengan benar. |
+
+## 3.12 Skenario Pengujian Laporan Transaksi
+
+| ID | Skenario Pengujian | Hasil yang Diharapkan |
+|---|---|---|
+| TC-049 | Membuka laporan penjualan | Sistem menampilkan laporan penjualan. |
+| TC-050 | Membuka laporan pembelian | Sistem menampilkan laporan pembelian. |
+| TC-051 | Memfilter laporan berdasarkan tanggal | Sistem menampilkan transaksi sesuai rentang tanggal. |
+| TC-052 | Membuka laporan ketika tidak ada transaksi | Sistem menampilkan informasi bahwa data tidak tersedia. |
+
+## 3.13 Skenario Pengujian Manajemen Pengguna
+
+| ID | Skenario Pengujian | Hasil yang Diharapkan |
+|---|---|---|
+| TC-053 | Menambahkan pengguna baru | Akun pengguna berhasil dibuat. |
+| TC-054 | Menambahkan pengguna tanpa username | Sistem menolak input yang tidak lengkap. |
+| TC-055 | Mengubah informasi pengguna | Data pengguna berhasil diperbarui. |
+| TC-056 | Mengubah password pengguna | Password berhasil diperbarui. |
+| TC-057 | Menghapus pengguna | Sistem memproses penghapusan sesuai ketentuan. |
+| TC-058 | Mengakses fitur dengan role berbeda | Sistem membatasi akses sesuai hak akses pengguna. |
+
+## 3.14 Skenario Pengujian Pengaturan Aplikasi
+
+| ID | Skenario Pengujian | Hasil yang Diharapkan |
+|---|---|---|
+| TC-059 | Mengubah nama toko | Informasi nama toko berhasil diperbarui. |
+| TC-060 | Mengubah alamat dan kontak toko | Data pengaturan berhasil disimpan. |
+| TC-061 | Mengubah persentase PPN | Nilai PPN berhasil diperbarui. |
+| TC-062 | Memasukkan nilai PPN tidak valid | Sistem menolak nilai yang tidak valid. |
+
+## 3.15 Dokumentasi Pengujian
+
+Dokumentasi pengujian digunakan sebagai pendukung proses Code Review. Dokumentasi dapat berupa screenshot tampilan aplikasi, potongan source code, dan bukti pendukung lainnya.
+
+Dokumentasi disimpan dalam direktori:
+
+`DOKUMENTASI/screenshot_pengujian/`
+
+## 3.16 Kesimpulan
+
+Berdasarkan penyusunan skenario pengujian, terdapat 62 skenario yang mencakup berbagai fitur utama aplikasi POS Minimart.
+
+Skenario tersebut dirancang untuk memeriksa fungsi aplikasi, validasi input, pengelolaan data, transaksi, serta pengaturan hak akses.
+
+Dokumen ini menjadi acuan dalam proses pemeriksaan source code dan identifikasi potensi kesalahan pada aplikasi POS Minimart.
